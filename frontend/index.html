@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venta de Entradas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Venta de Entradas</h1>
+    <div id="sesion">
+      <span id="usuario"></span>
+      <button id="btnLogin">Iniciar sesión</button>
+      <button id="btnLogout" class="oculto">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main id="contenido" class="oculto">
+    <section>
+      <h2>Eventos disponibles</h2>
+      <table>
+        <thead><tr><th>Evento</th><th>Fecha</th><th>Precio</th><th>Cantidad</th><th></th></tr></thead>
+        <tbody id="tablaEventos"></tbody>
+      </table>
+    </section>
+
+    <section id="resumen" class="oculto">
+      <h2>Resumen de la compra</h2>
+      <dl id="detalleResumen"></dl>
+    </section>
+
+    <section id="panelAdmin" class="oculto">
+      <h2>Agregar evento</h2>
+      <form id="formEvento">
+        <input id="nombre" placeholder="Nombre" required>
+        <input id="fecha" type="date" required>
+        <input id="precio" type="number" min="1" placeholder="Precio" required>
+        <button type="submit">Agregar</button>
+      </form>
+
+      <h2>Colas de compras</h2>
+      <button id="btnEstado">Estado de las colas</button>
+      <button id="btnConsumir">Procesar cola 1</button>
+      <button id="btnHistorial">Historial de compras</button>
+      <pre id="salidaAdmin"></pre>
+    </section>
+  </main>
+
+  <p id="mensaje"></p>
+
+  <script src="vendor/msal-browser.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
